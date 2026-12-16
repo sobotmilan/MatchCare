@@ -7,8 +7,10 @@ import { AdCard } from '@/components/AdCard';
 import { Logo } from '@/components/Logo';
 import { Screen } from '@/components/Screen';
 import { colors } from '@/theme/colors';
+import { currentUser } from '@/api/mockSession';
 
 export default function HomeScreen() {
+  const ads = mockAds.filter((ad) => ad.role !== currentUser.role);
   return (
     <Screen padded={false}>
       <View style={styles.header}>
@@ -19,7 +21,7 @@ export default function HomeScreen() {
       </View>
 
       <FlatList
-        data={mockAds}
+        data={ads}
         keyExtractor={(ad) => ad.id}
         contentContainerStyle={styles.list}
         ItemSeparatorComponent={() => <View style={{ height: 16 }} />}
