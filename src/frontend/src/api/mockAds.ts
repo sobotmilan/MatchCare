@@ -47,3 +47,29 @@ export const mockAds: Ad[] = [
     createdAt: '2026-04-08',
   },
 ];
+
+export type MyAd = Pick<Ad, 'id' | 'text' | 'createdAt'> & {
+  title?: string;
+  locations?: string[];
+};
+
+export function addMyAd(ad: { title: string; text: string; locations: string[] }) {
+  mockMyAds.unshift({
+    ...ad,
+    id: `m${Date.now()}`,
+    createdAt: new Date().toISOString().slice(0, 10),
+  });
+}
+
+export function removeMyAd(id: string) {
+  const index = mockMyAds.findIndex((a) => a.id === id);
+  if (index >= 0) mockMyAds.splice(index, 1);
+}
+
+export const mockMyAds: MyAd[] = [
+  {
+    id: 'm1',
+    text: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
+    createdAt: '2026-04-11',
+  },
+];
