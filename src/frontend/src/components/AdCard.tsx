@@ -1,4 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
+import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import type { Ad } from '@/api/mockAds';
@@ -8,8 +9,9 @@ import { colors } from '@/theme/colors';
 
 type Props = {
   ad: Ad;
-  onPress: () => void;
+  onPress?: () => void;
   onReport?: () => void;
+  actions?: ReactNode;
 };
 
 function formatDate(iso: string) {
@@ -17,7 +19,7 @@ function formatDate(iso: string) {
   return `${day}.${month}.${year}.`;
 }
 
-export function AdCard({ ad, onPress, onReport }: Props) {
+export function AdCard({ ad, onPress, onReport, actions }: Props) {
   const roleLabel = ad.role === 'parent' ? 'Roditelj' : 'Asistent';
 
   return (
@@ -39,10 +41,12 @@ export function AdCard({ ad, onPress, onReport }: Props) {
 
       <View style={styles.footer}>
         <Text style={styles.date}>{formatDate(ad.createdAt)}</Text>
-        <Pressable style={styles.report} onPress={onReport} hitSlop={8}>
-          <Ionicons name="warning-outline" size={14} color={colors.textMuted} />
-          <Text style={styles.reportText}>Prijavi oglas</Text>
-        </Pressable>
+        {actions ?? (
+          <Pressable style={styles.report} onPress={onReport} hitSlop={8}>
+            <Ionicons name="warning-outline" size={14} color={colors.textMuted} />
+            <Text style={styles.reportText}>Prijavi oglas</Text>
+          </Pressable>
+        )}
       </View>
     </Pressable>
   );
