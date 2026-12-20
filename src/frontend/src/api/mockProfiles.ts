@@ -1,3 +1,9 @@
+import { ASSISTANT_CRITERIA, PARENT_CRITERIA, type Criterion } from '@/constants/reviewCriteria';
+
+function rate(criteria: Criterion[], values: number[]) {
+  return criteria.map((c, i) => ({ label: c.label, value: values[i] }));
+}
+
 export type Relation = 'none' | 'requested' | 'match' | 'collaborationRequested' | 'collaboration';
 
 export type Review = {
@@ -5,7 +11,7 @@ export type Review = {
   authorName: string;
   verified: boolean;
   text: string;
-  rating: number; // 1-5
+  ratings: { label: string; value: number }[];
 };
 
 export type Profile = {
@@ -34,7 +40,7 @@ export const mockProfiles: Profile[] = [
         authorName: 'Milica Zec',
         verified: true,
         text: 'Cras vitae porta ipsum. Sed nec magna ut sem dignissim ornare.',
-        rating: 4,
+        ratings: rate(PARENT_CRITERIA, [4, 5, 4, 3]),
       },
     ],
   },
@@ -51,7 +57,7 @@ export const mockProfiles: Profile[] = [
         authorName: 'Marko Marković',
         verified: false,
         text: 'In eros sapien, rutrum nec lacinia nec, porta a metus. Integer finibus metus nec lectus ultrices, interdum faucibus massa interdum.',
-        rating: 4,
+        ratings: rate(ASSISTANT_CRITERIA, [4, 4, 5, 4]),
       },
     ],
   },
@@ -68,7 +74,7 @@ export const mockProfiles: Profile[] = [
         authorName: 'Milica Zec',
         verified: true,
         text: 'Etiam nec felis sed nibh rhoncus facilisis. Curabitur dapibus porttitor urna a dictum. Phasellus sit amet auctor metus.',
-        rating: 4,
+        ratings: rate(PARENT_CRITERIA, [4, 4, 3, 5]),
       },
     ],
   },
@@ -82,3 +88,9 @@ export const mockProfiles: Profile[] = [
     reviews: [],
   },
 ];
+
+export function addReview(profileId: string, review: Omit<Review, 'id'>) {
+  const profile = mockProfiles.find((p) => p.id === profileId);
+  if (!profile) return;
+  profile.reviews.unshift({ ...review, id: `r${Date.now()}` });
+}

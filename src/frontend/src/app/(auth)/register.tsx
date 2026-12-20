@@ -35,6 +35,7 @@ export default function RegisterScreen() {
     setSubmitted(true);
     if (hasErrors) return;
     if (role) currentUser.role = role;
+    currentUser.name = `${firstName.trim()} ${lastName.trim()}`;
     // Kasnije: poziv na backend, pa ekran za unos koda iz emaila
     router.replace("/login");
   }
