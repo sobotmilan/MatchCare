@@ -1,6 +1,6 @@
 import { Ionicons } from "@expo/vector-icons";
-import { useLocalSearchParams } from "expo-router";
-import { ComponentProps, useState } from "react";
+import { router, useFocusEffect, useLocalSearchParams } from "expo-router";
+import { ComponentProps, useCallback, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 
 import { mockProfiles, type Relation } from "@/api/mockProfiles";
@@ -39,6 +39,13 @@ export default function ProfileDetailScreen() {
   const profile = mockProfiles.find((p) => p.id === id);
   const [relation, setRelation] = useState<Relation>(
     profile?.relation ?? "none",
+  );
+
+  const [, forceRender] = useState(0);
+  useFocusEffect(
+    useCallback(() => {
+      forceRender((n) => n + 1);
+    }, []),
   );
 
   if (!profile) {
@@ -125,6 +132,12 @@ export default function ProfileDetailScreen() {
                 icon="person-add-outline"
                 label="Završi saradnju"
                 color={colors.danger}
+                onPress={() =>
+                  router.push({
+                    pathname: "/tabs/review/[userId]",
+                    params: { userId: profile.id },
+                  })
+                }
               />
             )}
             <Action

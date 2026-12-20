@@ -26,5 +26,5 @@ export function Logo({ size = 44, showText = true }: Props) {
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center' },
-  text: { color: colors.primary, fontWeight: '500' },
+  text: { color: colors.primary, fontFamily: 'Fredoka_500Medium' },
 });

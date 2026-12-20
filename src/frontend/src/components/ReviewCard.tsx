@@ -21,15 +21,21 @@ export function ReviewCard({ review, onReport }: Props) {
         {review.verified ? <VerifiedBadge /> : null}
       </View>
 
-      <Text style={styles.body}>{review.text}</Text>
+      {review.text ? <Text style={styles.body}>{review.text}</Text> : null}
 
-      <View style={styles.footer}>
-        <StarRating value={review.rating} />
-        <Pressable style={styles.report} onPress={onReport} hitSlop={8}>
-          <Ionicons name="warning-outline" size={13} color={colors.placeholder} />
-          <Text style={styles.reportText}>Prijavi recenziju</Text>
-        </Pressable>
+      <View style={styles.criteria}>
+        {review.ratings.map((rating) => (
+          <View key={rating.label} style={styles.criterionRow}>
+            <Text style={styles.criterionLabel}>{rating.label.replace(/:$/, '')}</Text>
+            <StarRating value={rating.value} size={13} />
+          </View>
+        ))}
       </View>
+
+      <Pressable style={styles.report} onPress={onReport} hitSlop={8}>
+        <Ionicons name="warning-outline" size={13} color={colors.placeholder} />
+        <Text style={styles.reportText}>Prijavi recenziju</Text>
+      </Pressable>
     </View>
   );
 }
@@ -39,12 +45,20 @@ const styles = StyleSheet.create({
   header: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   name: { fontSize: 17, fontWeight: '600', color: colors.text },
   body: { fontSize: 13, color: colors.text, lineHeight: 19, marginTop: 14 },
-  footer: {
+  criteria: { marginTop: 14, gap: 8 },
+  criterionRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginTop: 16,
+    gap: 12,
   },
-  report: { flexDirection: 'row', alignItems: 'center', gap: 4 },
+  criterionLabel: { flex: 1, fontSize: 12, color: colors.textMuted },
+  report: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    alignSelf: 'flex-end',
+    marginTop: 14,
+  },
   reportText: { fontSize: 12, color: colors.placeholder },
 });
