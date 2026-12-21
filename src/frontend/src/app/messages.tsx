@@ -3,7 +3,7 @@ import React from 'react'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import TextInputSearch from '@/components/TextInputSearch'
 import ProfileRow from '@/components/ProfileRow'
-import { mockMessages } from '@/features/messages/MockMessages'
+import { mockMessages } from '@/api/mockMessages'
 
 const messages = () => {
   return (
