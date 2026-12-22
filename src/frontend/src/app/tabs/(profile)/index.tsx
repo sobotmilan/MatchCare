@@ -123,7 +123,16 @@ export default function ProfileScreen() {
             ad={item}
             actions={
               <View style={styles.actions}>
-                <Pressable style={styles.action} onPress={() => {}} hitSlop={8}>
+                <Pressable
+                  style={styles.action}
+                  onPress={() =>
+                    router.push({
+                      pathname: "/tabs/ad/new",
+                      params: { id: item.id },
+                    })
+                  }
+                  hitSlop={8}
+                >
                   <Ionicons
                     name="create-outline"
                     size={16}
