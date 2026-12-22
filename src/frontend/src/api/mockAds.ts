@@ -73,3 +73,15 @@ export const mockMyAds: MyAd[] = [
     createdAt: '2026-04-11',
   },
 ];
+
+export function getMyAd(id: string) {
+  return mockMyAds.find((ad) => ad.id === id)
+}
+
+export function updateMyAd(
+  id: string,
+  data: Pick<MyAd, 'title' | 'text' | 'locations'>,
+) {
+  const ad = mockMyAds.find((a) => a.id === id)
+  if (ad) Object.assign(ad, data)
+}
