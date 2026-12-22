@@ -37,7 +37,7 @@ export default function RegisterScreen() {
     if (role) currentUser.role = role;
     currentUser.name = `${firstName.trim()} ${lastName.trim()}`;
     // Kasnije: poziv na backend, pa ekran za unos koda iz emaila
-    router.replace("/login");
+    router.replace({ pathname: '/verify-email', params: { email: email.trim() } });
   }
 
   const show = (key: keyof typeof errors) => (submitted ? errors[key] : "");

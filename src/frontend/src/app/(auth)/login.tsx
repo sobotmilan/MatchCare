@@ -29,7 +29,7 @@ export default function LoginScreen() {
             placeholder="Email"
             value={email}
             onChangeText={setEmail}
-            keyboardType="email-address"
+            
             autoComplete="email"
           />
           <PillInput
