@@ -53,6 +53,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 24,
     fontSize: 15,
     color: colors.text,
+    letterSpacing: 0,
   },
   inputWithIcon: { paddingRight: 52 },
   eye: { position: 'absolute', right: 18, height: 48, justifyContent: 'center' },
