@@ -1,12 +1,20 @@
 import { StyleSheet, TextInput } from 'react-native'
 import React from 'react'
+import { colors } from '@/theme/colors'
 
-const TextInputSearch = () => {
+type TextInputSearchProps = {
+  value?: string
+  onChangeText?: (text: string) => void
+}
+
+const TextInputSearch = ({ value, onChangeText }: TextInputSearchProps) => {
   return (
     <TextInput
       style={styles.container}
       placeholder="Pretraga"
-      placeholderTextColor="#999"
+      placeholderTextColor={colors.placeholder}
+      value={value}
+      onChangeText={onChangeText}
     />
   )
 }
@@ -18,7 +26,7 @@ const styles = StyleSheet.create({
     height: 40,
     width: '90%',
     borderRadius: 24,
-    backgroundColor:"#fff",
+    backgroundColor: colors.surface,
     paddingHorizontal: 16,
     fontSize: 14,
   },
