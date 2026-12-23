@@ -17,13 +17,13 @@ public class Account {
     @Column(name = "password_hash", nullable = false)
     private String passwordHash;
 
-    @Column(length = 45)
+    @Column(nullable = false, length = 45)
     private String status;
 
-    @Column(name = "first_name", length = 55)
+    @Column(name = "first_name", nullable = false, length = 55)
     private String firstName;
 
-    @Column(name = "last_name", length = 55)
+    @Column(name = "last_name", nullable = false, length = 55)
     private String lastName;
 
     public Account() {

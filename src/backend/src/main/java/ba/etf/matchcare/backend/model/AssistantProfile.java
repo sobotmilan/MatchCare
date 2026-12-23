@@ -4,17 +4,17 @@ import jakarta.persistence.*;
 
 @Entity
 @Table(name = "assistant_profile")
-@PrimaryKeyJoinColumn(name = "account_id")
-public class AssistantProfile extends Account {
+@PrimaryKeyJoinColumn(name = "user_account_id")
+public class AssistantProfile extends User {
 
-    @Column(columnDefinition = "TEXT")
+    @Column(name = "work_exp", columnDefinition = "TEXT")
     private String workExperience;
 
     @Column(nullable = false)
-    private String verified;
+    private Boolean verified = false;
 
-    @Column(name= "open_to_work", nullable = false)
-    private Boolean openToWork=true;
+    @Column(name = "open_to_work", nullable = false)
+    private Boolean openToWork = true;
 
     public AssistantProfile() {
     }
@@ -27,11 +27,11 @@ public class AssistantProfile extends Account {
         this.workExperience = workExperience;
     }
 
-    public String getVerified() {
+    public Boolean getVerified() {
         return verified;
     }
 
-    public void setVerified(String verified) {
+    public void setVerified(Boolean verified) {
         this.verified = verified;
     }
 

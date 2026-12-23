@@ -10,7 +10,7 @@ public class User extends Account {
     @Column(length = 255)
     private String pfp;
 
-    @Column(length = 45)
+    @Column(nullable = false, length = 45)
     private String location;
 
     @Column(columnDefinition = "TEXT")
