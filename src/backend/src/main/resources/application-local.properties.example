@@ -1,5 +1,4 @@
-spring.datasource.username=root
-spring.datasource.password=
-
-# Ako tabele jos ne postoje, ukloniti # da ih Hibernate sam napravi:
-# spring.jpa.hibernate.ddl-auto=update
+# Potrebno samo ako se NE koristi baza iz Dockera. Ukloniti # i upisati svoje podatke:
+# spring.datasource.url=jdbc:mysql://localhost:3306/matchcare
+# spring.datasource.username=root
+# spring.datasource.password=
