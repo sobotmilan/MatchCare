@@ -1,0 +1,5 @@
+spring.datasource.username=root
+spring.datasource.password=
+
+# Ako tabele jos ne postoje, ukloniti # da ih Hibernate sam napravi:
+# spring.jpa.hibernate.ddl-auto=update
