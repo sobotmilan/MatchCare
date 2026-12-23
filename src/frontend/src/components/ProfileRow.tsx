@@ -1,9 +1,12 @@
-import { Image, Pressable, StyleSheet, Text, View } from 'react-native'
+import { Pressable, StyleSheet, Text, View } from 'react-native'
 import React from 'react'
+import { Avatar } from '@/components/Avatar'
+import { VerifiedBadge } from '@/components/VerifiedBadge'
+import { colors } from '@/theme/colors'
 
 type ProfileRowProps = {
   name: string
-  avatar: string
+  avatar?: string
   subtitle?: string
   verified?: boolean
   unread?: boolean
@@ -22,12 +25,16 @@ export default function ProfileRow({
 }: ProfileRowProps) {
   return (
     <Pressable style={styles.row} onPress={onPress}>
-      <Image source={{ uri: avatar }} style={styles.avatar} />
+      <Avatar name={name} uri={avatar} size={48} />
 
       <View style={styles.middle}>
         <View style={styles.nameRow}>
           <Text style={[styles.name, unread === false && styles.read]}>{name}</Text>
-          {verified && <Text style={styles.badge}>✔</Text>}
+          {verified && (
+            <View style={styles.badge}>
+              <VerifiedBadge size={14} />
+            </View>
+          )}
         </View>
         {subtitle && (
           <Text
@@ -51,11 +58,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 10,
   },
-  avatar: {
-    width: 48,
-    height: 48,
-    borderRadius: 24,
-  },
   middle: {
     flex: 1,
     marginLeft: 12,
@@ -66,24 +68,22 @@ const styles = StyleSheet.create({
   },
   name: {
     fontWeight: '600',
-    color: '#000',
+    color: colors.text,
   },
   read: {
-    color: '#777',
+    color: colors.textMuted,
     fontWeight: '400',
   },
   badge: {
     marginLeft: 4,
-    color: '#3B9EFF',
-    fontSize: 12,
   },
   subtitle: {
-    color: '#777',
+    color: colors.textMuted,
     fontSize: 12,
     marginTop: 2,
   },
   unreadText: {
-    color: '#000',
+    color: colors.text,
     fontWeight: '700',
   },
 })
