@@ -3,13 +3,11 @@ import { SafeAreaView } from 'react-native-safe-area-context'
 import { AdCard } from '@/components/AdCard'
 import TextInputSearch from '@/components/TextInputSearch'
 import { mockAds } from '@/api/mockAds'
+import { currentUser } from '@/api/mockSession'
 import { colors } from '@/theme/colors'
 
-// PRIVREMENO: kasnije dolazi iz prijave
-const CURRENT_ROLE: 'parent' | 'assistant' = 'parent'
-
 export default function SearchScreen() {
-  const visibleAds = mockAds.filter((ad) => ad.role !== CURRENT_ROLE)
+  const visibleAds = mockAds.filter((ad) => ad.role !== currentUser.role)
 
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
