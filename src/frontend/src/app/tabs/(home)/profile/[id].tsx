@@ -3,7 +3,11 @@ import { router, useFocusEffect, useLocalSearchParams } from "expo-router";
 import { ComponentProps, useCallback, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 
-import { mockProfiles, type Relation } from "@/api/mockProfiles";
+import {
+  mockProfiles,
+  setProfileRelation,
+  type Relation,
+} from "@/api/mockProfiles";
 import { Avatar } from "@/components/Avatar";
 import { BackButton } from "@/components/BackButton";
 import { ReviewCard } from "@/components/ReviewCard";
@@ -44,8 +48,9 @@ export default function ProfileDetailScreen() {
   const [, forceRender] = useState(0);
   useFocusEffect(
     useCallback(() => {
-      forceRender((n) => n + 1);
-    }, []),
+      const current = mockProfiles.find((p) => p.id === id);
+      if (current) setRelation(current.relation);
+    }, [id]),
   );
 
   if (!profile) {
@@ -56,6 +61,11 @@ export default function ProfileDetailScreen() {
       </Screen>
     );
   }
+
+  function changeRelation(next: Relation) {
+  setRelation(next);
+  setProfileRelation(id, next);
+}
 
   const roleLabel = profile.role === "parent" ? "Roditelj" : "Asistent";
 
@@ -84,7 +94,7 @@ export default function ProfileDetailScreen() {
                 icon="person-add-outline"
                 label="Zahtjev za match"
                 color={colors.success}
-                onPress={() => setRelation("requested")}
+                onPress={() => changeRelation("requested")}
               />
             )}
             {relation === "requested" && (
@@ -101,13 +111,13 @@ export default function ProfileDetailScreen() {
                   icon="person-add-outline"
                   label="Saradnja"
                   color={colors.success}
-                  onPress={() => setRelation("collaborationRequested")}
+                  onPress={() => changeRelation("collaborationRequested")}
                 />
                 <Action
                   icon="person-add-outline"
                   label="Završi match"
                   color={colors.danger}
-                  onPress={() => setRelation("none")}
+                  onPress={() => changeRelation("none")}
                 />
               </>
             )}
@@ -123,22 +133,35 @@ export default function ProfileDetailScreen() {
                   icon="person-add-outline"
                   label="Završi match"
                   color={colors.danger}
-                  onPress={() => setRelation("none")}
+                  onPress={() => changeRelation("none")}
                 />
               </>
             )}
             {relation === "collaboration" && (
-              <Action
-                icon="person-add-outline"
-                label="Završi saradnju"
-                color={colors.danger}
-                onPress={() =>
-                  router.push({
-                    pathname: "/tabs/review/[userId]",
-                    params: { userId: profile.id },
-                  })
-                }
-              />
+              <>
+                <Action
+                  icon="person-add-outline"
+                  label="Završi saradnju"
+                  color={colors.danger}
+                  onPress={() =>
+                    router.push({
+                      pathname: "/tabs/review/[userId]",
+                      params: { userId: profile.id },
+                    })
+                  }
+                />
+                <Action
+                  icon="chatbubble-ellipses-outline"
+                  label="Poruke"
+                  color={colors.success}
+                  onPress={() =>
+                    router.push({
+                      pathname: "/tabs/chat/[id]",
+                      params: { id: profile.id },
+                    })
+                  }
+                />
+              </>
             )}
             <Action
               icon="warning-outline"
