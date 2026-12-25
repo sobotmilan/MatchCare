@@ -1,32 +1,46 @@
+import { useState } from 'react'
 import { FlatList, StyleSheet, Text, View } from 'react-native'
-import React from 'react'
 import { SafeAreaView } from 'react-native-safe-area-context'
-import TextInputSearch from '@/components/TextInputSearch'
-import ProfileRow from '@/components/ProfileRow'
+
 import { mockMessages } from '@/api/mockMessages'
+import { mockProfiles } from '@/api/mockProfiles'
+import ProfileRow from '@/components/ProfileRow'
+import TextInputSearch from '@/components/TextInputSearch'
 import { colors } from '@/theme/colors'
 
 export default function MessagesScreen() {
+  const [query, setQuery] = useState('')
+
+  
+  const conversations = mockProfiles
+    .filter((p) => p.relation === 'collaboration')
+    .filter((p) => p.name.toLowerCase().includes(query.toLowerCase()))
+    .map((p) => ({
+      profile: p,
+      message: mockMessages.find((m) => m.id === p.id),
+    }))
+
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
       <View style={styles.gornjidio}>
-        <TextInputSearch />
+        <TextInputSearch value={query} onChangeText={setQuery} />
       </View>
 
       <View style={styles.donjidio}>
         <Text style={styles.naslov}>Poruke</Text>
         <FlatList
-          data={mockMessages}
-          keyExtractor={(m) => m.id}
+          data={conversations}
+          keyExtractor={(c) => c.profile.id}
           renderItem={({ item }) => (
             <ProfileRow
-              name={item.name}
-              avatar={item.avatar}
-              subtitle={item.text}
-              verified={item.verified}
-              unread={item.unread}
+              name={item.profile.name}
+              verified={item.profile.verified}
+              subtitle={item.message?.text}
+              unread={item.message?.unread}
               right={
-                item.time ? <Text style={styles.time}>{item.time}</Text> : null
+                item.message?.time ? (
+                  <Text style={styles.time}>{item.message.time}</Text>
+                ) : null
               }
             />
           )}
