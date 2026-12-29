@@ -10,7 +10,7 @@ import {
   View,
 } from "react-native";
 
-import { addReview, mockProfiles } from "@/api/mockProfiles";
+import { addReview, mockProfiles, setProfileRelation } from "@/api/mockProfiles";
 import { currentUser } from "@/api/mockSession";
 import { Screen } from "@/components/Screen";
 import { StarRating } from "@/components/StarRating";
@@ -43,6 +43,7 @@ export default function ReviewFormScreen() {
       text: comment.trim(),
       ratings: criteria.map((c) => ({ label: c.label, value: ratings[c.key] })),
     });
+    setProfileRelation(userId, "match"); // TODO: tim odlučuje: "match" ili "none"
     router.back();
   }
 

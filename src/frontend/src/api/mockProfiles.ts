@@ -94,3 +94,8 @@ export function addReview(profileId: string, review: Omit<Review, 'id'>) {
   if (!profile) return;
   profile.reviews.unshift({ ...review, id: `r${Date.now()}` });
 }
+
+export function setProfileRelation(id: string, relation: Relation) {
+  const profile = mockProfiles.find((p) => p.id === id);
+  if (profile) profile.relation = relation;
+}
